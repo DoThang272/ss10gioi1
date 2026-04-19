@@ -15,6 +15,17 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<ApiResponse<Void>> handleBadRequest(BadRequestException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
+                ApiResponse.<Void>builder()
+                        .status(400)
+                        .message(ex.getMessage())
+                        .data(null)
+                        .build()
+        );
+    }
+
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ApiResponse<Void>> handleResourceNotFound(ResourceNotFoundException resourceNotFoundException){
         return new ResponseEntity<>(
@@ -43,17 +54,6 @@ public class GlobalExceptionHandler {
         );
     }
 
-//    @ExceptionHandler(Exception.class)
-//    public ResponseEntity<ApiResponse<Void>> handleRuntimeException(RuntimeException ex) {
-//        return new ResponseEntity<>(
-//                ApiResponse.<Void>builder()
-//                        .status(400)
-//                        .message(ex.getMessage())
-//                        .data(null)
-//                        .build(),
-//                HttpStatus.BAD_REQUEST
-//        );
-//    }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleException(Exception ex) {
